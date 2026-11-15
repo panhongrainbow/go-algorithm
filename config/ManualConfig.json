@@ -1,121 +1,118 @@
-[{
-  "manualTest": {
-    "enableBulkInsertDelete": false,
-    "enableRandomizedBoundary": false,
-    "enableNodeEnduranceTest": true
+[
+  {
+    "manualTest": {
+      "enableBulkInsertDelete": false,
+      "enableRandomizedBoundary": false,
+      "enableNodeEnduranceTest": true
+    },
+    "record": {
+      "recordPath": "/temp/test_record",
+      "recordDate": "2025-12-20",
+      "recordFile": "SingleNodeEndurance.do_not_open",
+      "isInsideProject": true
+    },
+    "parameters": {
+      "randomTotalCount": 7500000,
+      "randomMin": 10,
+      "randomHitCollisionPercentage": 70,
+      "randomMax": 10714295,
+      "bpWidth": [4]
+    },
+    "poolStage": {
+      "minRemovals": 5,
+      "maxRemovals": 50,
+      "minPreserveInPool": 10,
+      "maxPreserveInPool": 20
+    },
+    "cyclicStress": {
+      "cyclicStressCount": 10
+    }
   },
-  "record": {
-    "testRecordPath": "/temp/test_record",
-    "manualRecordDate": "2025-12-20",
-    "manualRecordFile": "SingleNodeEndurance.do_not_open",
-    "isInsideProject": true
+  {
+    "manualTest": {
+      "enableBulkInsertDelete": false,
+      "enableRandomizedBoundary": false,
+      "enableNodeEnduranceTest": true
+    },
+    "record": {
+      "recordPath": "/temp/test_record",
+      "recordDate": "2026-01-08",
+      "recordFile": "SingleNodeEndurance.do_not_open",
+      "isInsideProject": true
+    },
+    "parameters": {
+      "randomTotalCount": 7500000,
+      "randomMin": 10,
+      "randomHitCollisionPercentage": 70,
+      "randomMax": 10714295,
+      "bpWidth": [4]
+    },
+    "poolStage": {
+      "minRemovals": 5,
+      "maxRemovals": 50,
+      "minPreserveInPool": 10,
+      "maxPreserveInPool": 20
+    },
+    "cyclicStress": {
+      "cyclicStressCount": 10
+    }
   },
-  "parameters": {
-    "randomTotalCount": 7500000,
-    "randomMin": 10,
-    "randomHitCollisionPercentage": 70,
-    "randomMax": 10714295,
-    "bpWidth": [
-      4
-    ]
+  {
+    "manualTest": {
+      "enableBulkInsertDelete": false,
+      "enableRandomizedBoundary": true,
+      "enableNodeEnduranceTest": false
+    },
+    "record": {
+      "recordPath": "/temp/test_record",
+      "recordDate": "2026-01-11",
+      "recordFile": "RandomizedBoundary.do_not_open",
+      "isInsideProject": true
+    },
+    "parameters": {
+      "randomTotalCount": 7500000,
+      "randomMin": 10,
+      "randomHitCollisionPercentage": 70,
+      "randomMax": 10714295,
+      "bpWidth": [4]
+    },
+    "poolStage": {
+      "minRemovals": 5,
+      "maxRemovals": 50,
+      "minPreserveInPool": 10,
+      "maxPreserveInPool": 20
+    },
+    "cyclicStress": {
+      "cyclicStressCount": 10
+    }
   },
-  "poolStage": {
-    "minRemovals": 5,
-    "maxRemovals": 50,
-    "minPreserveInPool": 10,
-    "maxPreserveInPool": 20
-  },
-  "cyclicStress": {
-    "cyclicStressCount": 10
+  {
+    "manualTest": {
+      "enableBulkInsertDelete": false,
+      "enableRandomizedBoundary": false,
+      "enableNodeEnduranceTest": true
+    },
+    "record": {
+      "recordPath": "/temp/test_record",
+      "recordDate": "2026-01-11",
+      "recordFile": "SingleNodeEndurance.do_not_open",
+      "isInsideProject": true
+    },
+    "parameters": {
+      "randomTotalCount": 7500000,
+      "randomMin": 10,
+      "randomHitCollisionPercentage": 70,
+      "randomMax": 10714295,
+      "bpWidth": [4]
+    },
+    "poolStage": {
+      "minRemovals": 5,
+      "maxRemovals": 50,
+      "minPreserveInPool": 10,
+      "maxPreserveInPool": 20
+    },
+    "cyclicStress": {
+      "cyclicStressCount": 10
+    }
   }
-},{
-  "manualTest": {
-    "enableBulkInsertDelete": false,
-    "enableRandomizedBoundary": false,
-    "enableNodeEnduranceTest": true
-  },
-  "record": {
-    "testRecordPath": "/temp/test_record",
-    "manualRecordDate": "2026-01-08",
-    "manualRecordFile": "SingleNodeEndurance.do_not_open",
-    "isInsideProject": true
-  },
-  "parameters": {
-    "randomTotalCount": 7500000,
-    "randomMin": 10,
-    "randomHitCollisionPercentage": 70,
-    "randomMax": 10714295,
-    "bpWidth": [
-      4
-    ]
-  },
-  "poolStage": {
-    "minRemovals": 5,
-    "maxRemovals": 50,
-    "minPreserveInPool": 10,
-    "maxPreserveInPool": 20
-  },
-  "cyclicStress": {
-    "cyclicStressCount": 10
-  }
-},{
-  "manualTest": {
-    "enableBulkInsertDelete": false,
-    "enableRandomizedBoundary": true,
-    "enableNodeEnduranceTest": false
-  },
-  "record": {
-    "testRecordPath": "/temp/test_record",
-    "manualRecordDate": "2026-01-11",
-    "manualRecordFile": "RandomizedBoundary.do_not_open",
-    "isInsideProject": true
-  },
-  "parameters": {
-    "randomTotalCount": 7500000,
-    "randomMin": 10,
-    "randomHitCollisionPercentage": 70,
-    "randomMax": 10714295,
-    "bpWidth": [
-      4
-    ]
-  },
-  "poolStage": {
-    "minRemovals": 5,
-    "maxRemovals": 50,
-    "minPreserveInPool": 10,
-    "maxPreserveInPool": 20
-  },
-  "cyclicStress": {
-    "cyclicStressCount": 10
-  }
-},{
-  "manualTest": {
-    "enableBulkInsertDelete": false,
-    "enableRandomizedBoundary": false,
-    "enableNodeEnduranceTest": true
-  },
-  "record": {
-    "testRecordPath": "/temp/test_record",
-    "manualRecordDate": "2026-01-11",
-    "manualRecordFile": "SingleNodeEndurance.do_not_open",
-    "isInsideProject": true
-  },
-  "parameters": {
-    "randomTotalCount": 7500000,
-    "randomMin": 10,
-    "randomHitCollisionPercentage": 70,
-    "randomMax": 10714295,
-    "bpWidth": [
-      4
-    ]
-  },
-  "poolStage": {
-    "minRemovals": 5,
-    "maxRemovals": 50,
-    "minPreserveInPool": 10,
-    "maxPreserveInPool": 20
-  },
-  "cyclicStress": {
-    "cyclicStressCount": 10
-  }
-}]
+]

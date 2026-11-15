@@ -34,10 +34,10 @@ func Test_Check_BpTree_Accuracies(t *testing.T) {
 		autoTestConfig = utilhub.GetAutoConfig()
 
 		// 🧪 Navigate to the project dataSet directory for test record storage.
-		ProjectDir = utilhub.FileNode{}.Goto(autoTestConfig.Record.TestRecordPath)
+		ProjectDir = utilhub.FileNode{}.Goto(autoTestConfig.Record.RecordPath)
 
 		// 🧪 Create a subdirectory named with the current date under the project.
-		recordDir = ProjectDir.MkDir(autoTestConfig.Record.ManualRecordDate)
+		recordDir = ProjectDir.MkDir(autoTestConfig.Record.RecordDate)
 	)
 
 	// Perform pre-test checks to ensure all required record paths are properly initialized before running the test.

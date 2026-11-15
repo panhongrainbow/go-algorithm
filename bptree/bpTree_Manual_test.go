@@ -19,25 +19,25 @@ func Test_Check_Manual_Accuracies(t *testing.T) {
 	for _, each := range manualTestConfig {
 		var (
 			// 🧪 Navigate to the project dataSet directory for test record storage.
-			ProjectDir = utilhub.FileNode{}.Goto(each.Record.TestRecordPath)
+			ProjectDir = utilhub.FileNode{}.Goto(each.Record.RecordPath)
 
 			// 🧪 Create a subdirectory named with the date under the project.
-			recordDir = ProjectDir.MkDir(each.Record.ManualRecordDate)
+			recordDir = ProjectDir.MkDir(each.Record.RecordDate)
 		)
 
 		// Verify that the record file exists.
-		_, err := recordDir.CheckFile(each.Record.ManualRecordFile)
+		_, err := recordDir.CheckFile(each.Record.RecordFile)
 		require.NoError(t, err)
 
 		// Print the recorded failure scenario before reproducing the error.
-		err = utilhub.FailScenarioPreview(each, len(each.Record.TestRecordPath))
+		err = utilhub.FailScenarioPreview(each, len(each.Record.RecordPath))
 		require.NoError(t, err)
 
 		// The following tests cover different aspects of B Plus tree correctness and stability:
 		switch {
 
 		// Bulk insert/delete performs a sudden bulk insertion followed by bulk deletion of data in the B Plus Tree.「简单的大量资料新增和」
-		case strings.Contains(each.Record.ManualRecordFile, "BulkInsertDelete.do_not_open"):
+		case strings.Contains(each.Record.RecordFile, "BulkInsertDelete.do_not_open"):
 
 			// Verify test data for BulkInsertDelete.
 			verifyBulkInsertDelete(t, recordDir, each)
@@ -47,7 +47,7 @@ func Test_Check_Manual_Accuracies(t *testing.T) {
 
 		// RandomizedBoundary performs repeated insertion and deletion of data at the boundaries of the B Plus Tree,
 		// including randomized cases where newly inserted keys collide with existing index keys.「新增资料的键值与既有索引发生冲突」
-		case strings.Contains(each.Record.ManualRecordFile, "RandomizedBoundary.do_not_open"):
+		case strings.Contains(each.Record.RecordFile, "RandomizedBoundary.do_not_open"):
 
 			// Verify test data for RandomizedBoundary.
 			verifyRandomizedBoundary(t, recordDir, each)
@@ -57,7 +57,7 @@ func Test_Check_Manual_Accuracies(t *testing.T) {
 
 		// RandomizedBoundary performs repeated insertion and deletion of data at the boundaries of the B Plus Tree,
 		// including randomized cases where newly inserted keys collide with existing index keys.「新增资料的键值与既有索引发生冲突」
-		case strings.Contains(each.Record.ManualRecordFile, "SingleNodeEndurance.do_not_open"):
+		case strings.Contains(each.Record.RecordFile, "SingleNodeEndurance.do_not_open"):
 
 			// Verify test data for SingleNodeEndurance.
 			verifySingleNodeEndurance(t, recordDir, each)

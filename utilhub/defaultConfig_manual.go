@@ -11,10 +11,10 @@ type ManualConfig any
 // ManualConfigType ⛏️ is a struct for manual test configuration.
 type ManualConfigType struct {
 	Record struct { // 🧪 Record contains configurations related to test record storage.
-		TestRecordPath   string `json:"testRecordPath" default:"/temp/test_record"` // 🧪 TestRecordPath specifies the directory path where test records will be saved.
-		ManualRecordDate string `json:"manualRecordDate" default:"0000-00-00"`      // 🧪 Manual testing requires specifying the previous test date.
-		ManualRecordFile string `json:"manualRecordFile" default:"empty"`           // 🧪 Manual testing requires specifying the previous test record file.
-		IsInsideProject  bool   `json:"isInsideProject" default:"true"`             // 🧪 IsInsideProject indicates whether the test records are stored inside the project directory.
+		RecordPath      string `json:"RecordPath" default:"/temp/test_record"` // 🧪 TestRecordPath specifies the directory path where test records will be saved.
+		RecordDate      string `json:"RecordDate" default:"0000-00-00"`        // 🧪 Manual testing requires specifying the previous test date.
+		RecordFile      string `json:"RecordFile" default:"empty"`             // 🧪 Manual testing requires specifying the previous test record file.
+		IsInsideProject bool   `json:"isInsideProject" default:"true"`         // 🧪 IsInsideProject indicates whether the test records are stored inside the project directory.
 	} `json:"record"`
 	Parameters struct { // Parameters contains configurations for test execution parameters.
 		RandomTotalCount             int64 `json:"randomTotalCount" default:"7500000"`        // 🧪 RandomTotalCount represents the number of elements to be generated for random testing.
@@ -85,7 +85,7 @@ func ParseManual(cfg ManualConfig) error {
 		// Convert the test record path to an absolute path within the project if it is configured as being inside the project.
 		for i := range configDereference {
 			if configDereference[i].Record.IsInsideProject == true {
-				configDereference[i].Record.TestRecordPath = filepath.Join(projectPath, configDereference[i].Record.TestRecordPath)
+				configDereference[i].Record.RecordPath = filepath.Join(projectPath, configDereference[i].Record.RecordPath)
 			}
 		}
 	})

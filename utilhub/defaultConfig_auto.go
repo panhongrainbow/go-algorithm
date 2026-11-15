@@ -1,40 +1,41 @@
 package utilhub
 
+// path/filepath  is a file path manipulation package.
 import (
 	"fmt"
 	"path/filepath"
 )
 
-// AutoConfig ⛏️ is a type constraint for struct types that store default configuration values used in automated testing. (自动预设配置)
+// AutoConfig  is a type constraint for struct types that store default configuration values used in automated testing.
+// (自动预设配置)
 type AutoConfig any
 
-// AutoConfigType ⛏️ is a struct for Bptree automatic unit test configuration.
+// AutoConfigType  is a struct for BpTree automatic unit test configuration.
 type AutoConfigType struct {
-	Mechanism string   `json:"mechanism" default:"auto"` // 🧪 When the mechanism selection is set to `auto`, all tests will be conducted.
-	Record    struct { // 🧪 Record contains configurations related to test record storage.
-		TestRecordPath   string `json:"testRecordPath" default:"/temp/test_record"` // 🧪 TestRecordPath specifies the directory path where test records will be saved.
-		ManualRecordDate string `json:"manualRecordDate" default:"0000-00-00"`      // 🧪 Manual testing requires specifying the previous test date.
-		ManualRecordFile string `json:"manualRecordFile" default:"empty"`           // 🧪 Manual testing requires specifying the previous test record file.
-		IsInsideProject  bool   `json:"isInsideProject" default:"true"`             // 🧪 IsInsideProject indicates whether the test records are stored inside the project directory.
+	Record struct { // Record contains configurations related to test record storage.
+		RecordPath      string `json:"recordPath" default:"/temp/test_record"` // TestRecordPath specifies the directory path where test records will be saved.
+		RecordDate      string `json:"recordDate" default:"0000-00-00"`        // Manual testing requires specifying the previous test date.
+		RecordFile      string `json:"recordFile" default:"empty"`             // testing requires specifying the previous test record file.
+		IsInsideProject bool   `json:"isInsideProject" default:"true"`         // IsInsideProject indicates whether the test records are stored inside the project directory.
 	} `json:"record"`
 	Parameters struct { // Parameters contains configurations for test execution parameters.
-		RandomTotalCount             int64 `json:"randomTotalCount" default:"7500000"`        // 🧪 RandomTotalCount represents the number of elements to be generated for random testing.
-		RandomMin                    int64 `json:"randomMin" default:"10"`                    // 🧪 RandomMin represents the minimum value for generating random numbers.
-		RandomHitCollisionPercentage int64 `json:"randomHitCollisionPercentage" default:"70"` // 🧪 Random number hit collision percentage.
+		RandomTotalCount             int64 `json:"randomTotalCount" default:"7500000"`        // RandomTotalCount represents the number of elements to be generated for random testing.
+		RandomMin                    int64 `json:"randomMin" default:"10"`                    // RandomMin represents the minimum value for generating random numbers.
+		RandomHitCollisionPercentage int64 `json:"randomHitCollisionPercentage" default:"70"` // Random number hit collision percentage.
 		// Calculate the maximum random value.
 		// randomTotalCount/randomHitCollisionPercentage*100 + randomMin = randomMax
 		// 7500000 / 70 * 100 + 10 = 10714295
-		RandomMax int64 `json:"randomMax" default:"10714295"` // 🧪 RandomMax represents the maximum value for generating random numbers.
+		RandomMax int64 `json:"randomMax" default:"10714295"` // RandomMax represents the maximum value for generating random numbers.
 		BpWidth   []int `json:"bpWidth" default:"3,4,5,6,7"`
 	} `json:"parameters"`
 	PoolStage struct { // This is primarily used to test boundary conditions.
-		MinRemovals       int64 `json:"minRemovals" default:"5"`        // 🧪 Lower bound of items to remove in this stage.
-		MaxRemovals       int64 `json:"maxRemovals" default:"50"`       // 🧪 Upper bound of items to remove in this stage.
-		MinPreserveInPool int64 `json:"minPreserveInPool" default:"10"` // 🧪 Lower bound of items to remain in the pool after this stage.
-		MaxPreserveInPool int64 `json:"maxPreserveInPool" default:"20"` // 🧪 Upper bound of items to remain in the pool after this stage.
+		MinRemovals       int64 `json:"minRemovals" default:"5"`        // Lower bound of items to remove in this stage.
+		MaxRemovals       int64 `json:"maxRemovals" default:"50"`       // Upper bound of items to remove in this stage.
+		MinPreserveInPool int64 `json:"minPreserveInPool" default:"10"` // Lower bound of items to remain in the pool after this stage.
+		MaxPreserveInPool int64 `json:"maxPreserveInPool" default:"20"` // Upper bound of items to remain in the pool after this stage.
 	} `json:"poolStage"`
 	CyclicStress struct { // metal fatigue style endurance test.
-		CyclicStressCount int `json:"cyclicStressCount" default:"10"` // 🧪 Number of fatigue test cycles.
+		CyclicStressCount int `json:"cyclicStressCount" default:"10"` // Number of fatigue test cycles.
 	} `json:"cyclicStress"`
 	/*
 		ManualTest struct { // 使用手动测试，重现之前的错误
@@ -45,7 +46,7 @@ type AutoConfigType struct {
 	*/
 }
 
-// ParseAuto ⛏️ loads the default configuration for automated testing from struct tags and applies it to the provided struct.
+// ParseAuto 󰡱 loads the default configuration for automated testing from struct tags and applies it to the provided struct.
 func ParseAuto(autoConfig *TestProcessConfigType) (err error) {
 	// Prepare the variable outside the closure function.
 	var cfgFile AutoConfig = new(AutoConfigType)
@@ -81,19 +82,16 @@ func ParseAuto(autoConfig *TestProcessConfigType) (err error) {
 			return
 		}
 
-		// If the record is configured to be inside the project directory,
-		// prepend the project path to the test record path
+		// If the record is configured to be inside the project directory, prepend the project path to the test record path.
 		if cfgFile.(*AutoConfigType).Record.IsInsideProject == true {
-			cfgFile.(*AutoConfigType).Record.TestRecordPath = filepath.Join(projectPath, cfgFile.(*AutoConfigType).Record.TestRecordPath)
+			cfgFile.(*AutoConfigType).Record.RecordPath = filepath.Join(projectPath, cfgFile.(*AutoConfigType).Record.RecordPath)
 		}
 
 		// When the mechanism is set to automatic, the test subdirectory will automatically be set to the current date.
-		if cfgFile.(*AutoConfigType).Mechanism == "auto" {
-			cfgFile.(*AutoConfigType).Record.ManualRecordDate = TestTimeString("2006-01-02", "Asia/Shanghai")
-		}
+		cfgFile.(*AutoConfigType).Record.RecordDate = TestTimeString("2006-01-02", "Asia/Shanghai")
 
-		// HACK => For a B plus tree, you can specify the branching factor here and test each case one by one.
-		cfgFile.(*AutoConfigType).Parameters.BpWidth = []int{3, 10, 13, 14, 17} // 指定分叉因子
+		// HACK => For a B Plus Tree, you can specify the branching factor here and test each case one by one.
+		cfgFile.(*AutoConfigType).Parameters.BpWidth = []int{3, 10, 13, 18, 19} // 指定分叉因子
 
 		// Copy all Parameters from cfgFile to autoConfig.
 		autoConfig.Record = cfgFile.(*AutoConfigType).Record
@@ -106,7 +104,7 @@ func ParseAuto(autoConfig *TestProcessConfigType) (err error) {
 	return err
 }
 
-// GetAutoConfig parses and returns the auto-configuration, panicking if parsing fails.
+// GetAutoConfig 󰡱 parses and returns the auto-configuration, panicking if parsing fails.
 func GetAutoConfig() TestProcessConfigType {
 	// Parse the auto-configuration into the global config instance.
 	if err := ParseAuto(&_autoConfig); err != nil {

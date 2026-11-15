@@ -12,7 +12,7 @@ func TestPresentationTable(t *testing.T) {
 	os.Stdout = w
 
 	title := TestProcessConfigType{}
-	title.Record.ManualRecordFile = "test"
+	title.Record.RecordFile = "test"
 
 	FailScenarioPreview(title, 1)
 

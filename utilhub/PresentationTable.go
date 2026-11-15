@@ -102,9 +102,9 @@ func FailScenarioPreview(each TestProcessConfigType, valueWidth int) error {
 	fmt.Println(BrightRed + divider + Reset)
 
 	// Print each row of the table with the task's details, formatted to align fields and values.
-	fmt.Printf("%s| %-*s | %-*s |%s\n", DarkYellow, fieldWidth, "Record File", valueWidth, each.Record.ManualRecordFile, Reset)
-	fmt.Printf("%s| %-*s | %-*s |%s\n", DarkYellow, fieldWidth, "Record Date", valueWidth, each.Record.ManualRecordDate, Reset)
-	fmt.Printf("%s| %-*s | %-*s |%s\n", DarkYellow, fieldWidth, "Record Path", valueWidth, each.Record.TestRecordPath, Reset)
+	fmt.Printf("%s| %-*s | %-*s |%s\n", DarkYellow, fieldWidth, "Record File", valueWidth, each.Record.RecordFile, Reset)
+	fmt.Printf("%s| %-*s | %-*s |%s\n", DarkYellow, fieldWidth, "Record Date", valueWidth, each.Record.RecordDate, Reset)
+	fmt.Printf("%s| %-*s | %-*s |%s\n", DarkYellow, fieldWidth, "Record Path", valueWidth, each.Record.RecordPath, Reset)
 	fmt.Printf("%s| %-*s | %-*d |%s\n", DarkYellow, fieldWidth, "Bptree Width", valueWidth, each.Parameters.BpWidth[0], Reset)
 	fmt.Printf("%s| %-*s | %-*s |%s\n", DarkYellow, fieldWidth, "Start Time", valueWidth, time.Now().Format(time.RFC1123), Reset)
 	fmt.Printf("%s| %-*s | %-*d |%s\n", DarkYellow, fieldWidth, "Total Tasks", valueWidth, each.Parameters.RandomTotalCount, Reset)

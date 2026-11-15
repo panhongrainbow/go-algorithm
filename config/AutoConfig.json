@@ -1,8 +1,7 @@
 {
   "record": {
-    "testRecordPath": "/temp/test_record",
-    "manualRecordDate": "0000-00-00",
-    "manualRecordFile": "empty",
+    "recordPath": "/temp/test_record",
+    "recordDate": "0000-00-00",
     "isInsideProject": true
   },
   "parameters": {
@@ -10,13 +9,7 @@
     "randomMin": 10,
     "randomHitCollisionPercentage": 70,
     "randomMax": 10714295,
-    "bpWidth": [
-      3,
-      6,
-      7,
-      8,
-      11
-    ]
+    "bpWidth": [3, 6, 7, 8, 11]
   },
   "poolStage": {
     "minRemovals": 5,
