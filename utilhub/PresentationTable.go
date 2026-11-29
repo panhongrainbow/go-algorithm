@@ -107,7 +107,7 @@ func FailScenarioPreview(each TestProcessConfigType, valueWidth int) error {
 	fmt.Printf("%s| %-*s | %-*s |%s\n", DarkYellow, fieldWidth, "Record Path", valueWidth, each.Record.RecordPath, Reset)
 	fmt.Printf("%s| %-*s | %-*d |%s\n", DarkYellow, fieldWidth, "Bptree Width", valueWidth, each.Parameters.BpWidth[0], Reset)
 	fmt.Printf("%s| %-*s | %-*s |%s\n", DarkYellow, fieldWidth, "Start Time", valueWidth, time.Now().Format(time.RFC1123), Reset)
-	fmt.Printf("%s| %-*s | %-*d |%s\n", DarkYellow, fieldWidth, "Total Tasks", valueWidth, each.Parameters.RandomTotalCount, Reset)
+	fmt.Printf("%s| %-*s | %-*d |%s\n", DarkYellow, fieldWidth, "Total Tasks", valueWidth, each.Parameters.RandomQuantityLimit, Reset)
 
 	// Print a closing border to signal the end of the report.
 	fmt.Println(BrightMagenta + border + Reset)

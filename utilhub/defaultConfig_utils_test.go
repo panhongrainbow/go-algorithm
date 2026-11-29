@@ -12,13 +12,13 @@ func TestForceReloadConfig(t *testing.T) {
 	ForceReloadAutoTest()
 
 	// Modify the configuration value to simulate a changed runtime state.
-	modifiedValue := GetAutoRandomTotalCount() + 1
+	modifiedValue := GetAutoRandomQuantityLimit() + 1
 
-	SetAutoRandomTotalCount(modifiedValue)
+	SetAutoRandomQuantityLimit(modifiedValue)
 
 	// Reload configuration and verify that the modified value is not persisted.
 	ForceReloadAutoTest()
 
 	// Verify that the modified value is not retained after configuration reload.
-	require.NotEqual(t, modifiedValue, GetAutoRandomTotalCount())
+	require.NotEqual(t, modifiedValue, GetAutoRandomQuantityLimit())
 }

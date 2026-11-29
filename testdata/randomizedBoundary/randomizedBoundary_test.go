@@ -11,10 +11,10 @@ import (
 // creating a dataset, and validating its integrity through the model's own checks.
 func Test_Model2_Generate_Check_RandomSet(t *testing.T) {
 	// Set the total count for random data generation to 50 in pool.
-	utilhub.SetAutoRandomTotalCount(50)
+	utilhub.SetAutoRandomQuantityLimit(50)
 
 	// Verify that the random total count was correctly set to 50.
-	require.Equal(t, utilhub.GetAutoRandomTotalCount(), int64(50))
+	require.Equal(t, utilhub.GetAutoRandomQuantityLimit(), int64(50))
 
 	// Create an instance of BpTestRandomizedBoundary.
 	bptest2 := &BpTestRandomizedBoundary{}

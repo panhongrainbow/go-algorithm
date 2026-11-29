@@ -73,7 +73,7 @@ func prepareBulkInsertDelete(t *testing.T, recordDir utilhub.FileNode, autoTestC
 func verifyBulkInsertDelete(t *testing.T, recordDir utilhub.FileNode, autoTestConfig utilhub.TestProcessConfigType) {
 	// Read test data with progress bar.
 	testDataSet, err := recordDir.ReadAllBytesWithProgress(
-		uint32(autoTestConfig.Parameters.RandomTotalCount),
+		uint32(autoTestConfig.Parameters.RandomQuantityLimit),
 		"BulkInsertDelete.do_not_open", 800,
 		binary.LittleEndian,
 		"BulkInsertDelete - read test data",
@@ -109,7 +109,7 @@ func _runBulkInsertDelete(t *testing.T, bpWidth int, recordDir utilhub.FileNode,
 	progressBar, _ := utilhub.NewProgressBar(
 		testBulkInsertDeleteName,
 		// "BulkInsertDelete: Execution   ",                             // Progress bar title.
-		uint32(autoTestConfig.Parameters.RandomTotalCount), // Total number of operations.
+		uint32(autoTestConfig.Parameters.RandomQuantityLimit), // Total number of operations.
 		70,                                       // Progress bar width.
 		utilhub.WithTracking(5),                  // Update interval.
 		utilhub.WithTimeZone("Asia/Taipei"),      // Time zone.

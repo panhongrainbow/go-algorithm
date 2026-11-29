@@ -20,17 +20,17 @@ func (model *BpTestBulkInsertDelete) GenerateRandomSet(
 	randomMin uint64, // randomMin is the minimum value for generating random numbers.
 	randomHitCollisionPercentage uint64, // randomHitCollisionPercentage is the percentage of random number hit collision in map insert.
 ) ([]int64, error) {
-	// Use RandomTotalCount to limit the test scope.
+	// Use RandomQuantityLimit to limit the test scope.
 	unitTestConfig := utilhub.GetAutoConfig()
-	limitTestScope := uint64(unitTestConfig.Parameters.RandomTotalCount)
+	limitTestScope := uint64(unitTestConfig.Parameters.RandomQuantityLimit)
 
-	// Validate RandomTotalCount to ensure it is not zero.
+	// Validate RandomQuantityLimit to ensure it is not zero.
 	if limitTestScope == 0 {
-		// Return an error if RandomTotalCount is zero.
-		return nil, errors.New("RandomTotalCount cannot be zero")
+		// Return an error if RandomQuantityLimit is zero.
+		return nil, errors.New("RandomQuantityLimit cannot be zero")
 	}
 
-	// Calculate the maximum random value based on RandomTotalCount, randomHitCollisionPercentage, and randomMin.
+	// Calculate the maximum random value based on RandomQuantityLimit, randomHitCollisionPercentage, and randomMin.
 	randomMax, err := bptestUtilhub.CalculateRandomMax(limitTestScope, randomHitCollisionPercentage, randomMin)
 	if err != nil {
 		// Return a wrapped error if CalculateRandomMax fails.

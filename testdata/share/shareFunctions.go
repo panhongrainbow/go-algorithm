@@ -13,9 +13,9 @@ type BpTestShare struct{}
 
 // ShareGenerateRandomSet 🧮 generates a slice of random data set for test model 2 and test model 3.
 func (model *BpTestShare) ShareGenerateRandomSet(cyclicStressCount int64) ([]int64, error) {
-	// Use RandomTotalCount to limit the test scope.
+	// Use RandomQuantityLimit to limit the test scope.
 	unitTestConfig := utilhub.GetAutoConfig()
-	limitTestScope := unitTestConfig.Parameters.RandomTotalCount
+	limitTestScope := unitTestConfig.Parameters.RandomQuantityLimit
 	stageParams := unitTestConfig.PoolStage
 
 	testPlan := model.StageParameters(limitTestScope, stageParams.MinRemovals, stageParams.MaxRemovals, stageParams.MinPreserveInPool, stageParams.MaxPreserveInPool)

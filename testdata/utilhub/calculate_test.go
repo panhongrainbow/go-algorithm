@@ -9,8 +9,8 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// TestCalculateRandomTotalCount tests the CalculateRandomTotalCount function.
-func Test_CalculateRandomTotalCount(t *testing.T) {
+// TestCalculateRandomQuantityLimit tests the CalculateRandomQuantityLimit function.
+func Test_CalculateRandomQuantityLimit(t *testing.T) {
 	// Define a slice of test cases, each containing a percentage and an expected error.
 	tests := []struct {
 		percentage  uint64 // The percentage of memory to allocate.
@@ -25,8 +25,8 @@ func Test_CalculateRandomTotalCount(t *testing.T) {
 	for _, tt := range tests {
 		// Run a sub-test for each test case, with a descriptive name.
 		t.Run(fmt.Sprintf("Percentage %d", tt.percentage), func(t *testing.T) {
-			// Call the CalculateRandomTotalCount function with the test case's percentage.
-			actualCount, actualErr := CalculateRandomTotalCount(tt.percentage)
+			// Call the CalculateRandomQuantityLimit function with the test case's percentage.
+			actualCount, actualErr := CalculateRandomQuantityLimit(tt.percentage)
 
 			// Check if an error is expected for this test case.
 			if tt.expectedErr != nil {
@@ -50,7 +50,7 @@ func Test_CalculateRandomMax(t *testing.T) {
 	// Define a slice of test cases, each containing input parameters and expected results.
 	tests := []struct {
 		name                         string
-		randomTotalCount             uint64 // The total number of random numbers to be generated.
+		randomQuantityLimit          uint64 // The total number of random numbers to be generated.
 		randomHitCollisionPercentage uint64 // The percentage of random number hit collision in map insert.
 		randomMin                    uint64 // The minimum value for generating random numbers.
 		expectedRandomMax            uint64 // The expected maximum random value.
@@ -58,7 +58,7 @@ func Test_CalculateRandomMax(t *testing.T) {
 	}{
 		{
 			name:                         "valid inputs",
-			randomTotalCount:             100,
+			randomQuantityLimit:          100,
 			randomHitCollisionPercentage: 10,
 			randomMin:                    1,
 			expectedRandomMax:            1001,
@@ -66,7 +66,7 @@ func Test_CalculateRandomMax(t *testing.T) {
 		},
 		{
 			name:                         "zero hit collision percentage",
-			randomTotalCount:             100,
+			randomQuantityLimit:          100,
 			randomHitCollisionPercentage: 0,
 			randomMin:                    1,
 			expectedRandomMax:            0,
@@ -74,21 +74,21 @@ func Test_CalculateRandomMax(t *testing.T) {
 		},
 		{
 			name:                         "large inputs",
-			randomTotalCount:             1000000,
+			randomQuantityLimit:          1000000,
 			randomHitCollisionPercentage: 50,
 			randomMin:                    1000,
 			expectedRandomMax:            2001000,
 			expectedError:                nil,
 		},
 		{
-			// randomTotalCount must be greater than 100 to avoid randomMax is equal to randomMin.
+			// randomQuantityLimit must be greater than 100 to avoid randomMax is equal to randomMin.
 			// Please refer to CalculateRandomMax inside for more details.
-			name:                         "randomTotalCount is less than 100",
-			randomTotalCount:             99,
+			name:                         "randomQuantityLimit is less than 100",
+			randomQuantityLimit:          99,
 			randomHitCollisionPercentage: 10,
 			randomMin:                    1,
 			expectedRandomMax:            0,
-			expectedError:                errors.New("randomTotalCount cannot be less than 100"),
+			expectedError:                errors.New("randomQuantityLimit cannot be less than 100"),
 		},
 	}
 
@@ -97,7 +97,7 @@ func Test_CalculateRandomMax(t *testing.T) {
 		// Run a sub-test for each test case, with a descriptive name.
 		t.Run(tt.name, func(t *testing.T) {
 			// Call the CalculateRandomMax function with the test case's input parameters.
-			actualRandomMax, actualError := CalculateRandomMax(tt.randomTotalCount, tt.randomHitCollisionPercentage, tt.randomMin)
+			actualRandomMax, actualError := CalculateRandomMax(tt.randomQuantityLimit, tt.randomHitCollisionPercentage, tt.randomMin)
 
 			// Check if an error is expected for this test case.
 			if tt.expectedError != nil {

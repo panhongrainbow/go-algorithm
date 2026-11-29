@@ -12,7 +12,7 @@
       "isInsideProject": true
     },
     "parameters": {
-      "randomTotalCount": 7500000,
+      "randomQuantityLimit": 7500000,
       "randomMin": 10,
       "randomHitCollisionPercentage": 70,
       "randomMax": 10714295,
@@ -41,7 +41,7 @@
       "isInsideProject": true
     },
     "parameters": {
-      "randomTotalCount": 7500000,
+      "randomQuantityLimit": 7500000,
       "randomMin": 10,
       "randomHitCollisionPercentage": 70,
       "randomMax": 10714295,
@@ -70,7 +70,7 @@
       "isInsideProject": true
     },
     "parameters": {
-      "randomTotalCount": 7500000,
+      "randomQuantityLimit": 7500000,
       "randomMin": 10,
       "randomHitCollisionPercentage": 70,
       "randomMax": 10714295,
@@ -99,7 +99,7 @@
       "isInsideProject": true
     },
     "parameters": {
-      "randomTotalCount": 7500000,
+      "randomQuantityLimit": 7500000,
       "randomMin": 10,
       "randomHitCollisionPercentage": 70,
       "randomMax": 10714295,

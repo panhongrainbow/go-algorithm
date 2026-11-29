@@ -1,9 +1,9 @@
 package utilhub
 
 import (
-	"testing"
+	"testing" // Provide support for writing and running unit tests.
 
-	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/assert" // Provides assertion functions to simplify test validation.
 )
 
 // Test_Adjust2Even tests the Even function with various input lengths.

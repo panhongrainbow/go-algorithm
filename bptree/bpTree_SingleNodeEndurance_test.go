@@ -65,7 +65,7 @@ func prepareSingleNodeEndurance(t *testing.T, recordDir utilhub.FileNode) {
 func verifySingleNodeEndurance(t *testing.T, recordDir utilhub.FileNode, autoTestConfig utilhub.TestProcessConfigType) {
 	// Read test data with progress bar.
 	testDataSet, err := recordDir.ReadAllBytesWithProgress(
-		uint32(autoTestConfig.Parameters.RandomTotalCount),
+		uint32(autoTestConfig.Parameters.RandomQuantityLimit),
 		"SingleNodeEndurance.do_not_open", 800,
 		binary.LittleEndian,
 		"SingleNodeEndurance - read test data",
@@ -100,7 +100,7 @@ func _runSingleNodeEndurance(t *testing.T, bpWidth int, recordDir utilhub.FileNo
 	progressBar, _ := utilhub.NewProgressBar(
 		testSingleNodeEnduranceName,
 		// "SingleNodeEndurance: Execution   ",                             // Progress bar title.
-		uint32(autoTestConfig.Parameters.RandomTotalCount), // Total number of operations.
+		uint32(autoTestConfig.Parameters.RandomQuantityLimit), // Total number of operations.
 		70,                                       // Progress bar width.
 		utilhub.WithTracking(5),                  // Update interval.
 		utilhub.WithTimeZone("Asia/Taipei"),      // Time zone.

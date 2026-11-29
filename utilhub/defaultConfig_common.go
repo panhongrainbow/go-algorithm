@@ -12,7 +12,7 @@ import (
 	"strings"
 )
 
-// parseCommon ⛏️ loads the original configuration from the file.
+// parseCommon loads the original configuration from the file.
 func parseCommon(filePath string, cfg any) error {
 	// Check if the config is a pointer to a struct.
 	if reflect.ValueOf(cfg).Kind() != reflect.Pointer {

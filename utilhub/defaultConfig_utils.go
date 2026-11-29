@@ -6,10 +6,10 @@ func ForceReloadAutoTest() {
 	_autoParseErr = ParseAuto(&_autoConfig)
 }
 
-func SetAutoRandomTotalCount(value int64) {
-	_autoConfig.Parameters.RandomTotalCount = value
+func SetAutoRandomQuantityLimit(value int64) {
+	_autoConfig.Parameters.RandomQuantityLimit = value
 }
 
-func GetAutoRandomTotalCount() int64 {
-	return _autoConfig.Parameters.RandomTotalCount
+func GetAutoRandomQuantityLimit() int64 {
+	return _autoConfig.Parameters.RandomQuantityLimit
 }

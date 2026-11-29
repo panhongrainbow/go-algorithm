@@ -63,8 +63,8 @@ type EachTestStageStatistic struct {
 
 // BpTreeProcess 🧮 stores common parameters for the process calculator.
 type BpTreeProcess struct {
-	// randomTotalCount represents the number of elements to be generated for random testing.
-	RandomTotalCount int64
+	// randomQuantityLimit represents the number of elements to be generated for random testing.
+	RandomQuantityLimit int64
 }
 
 // PlanMaxInsertDelete 🧮 generates a plan for sudden bulk insertion followed by bulk deletion of data in the B Plus tree.
@@ -72,13 +72,13 @@ func (bPlan BpTreeProcess) PlanMaxInsertDelete() []EachBpTestStage {
 	return []EachBpTestStage{
 		{
 			Description:    "Session 1 : Bulk Insert",
-			ChangePattern:  []int64{bPlan.RandomTotalCount},
+			ChangePattern:  []int64{bPlan.RandomQuantityLimit},
 			ExecutionCycle: 1,
 			UseFixedData:   false,
 		},
 		{
 			Description:    "Session 2 : Bulk Delete",
-			ChangePattern:  []int64{-1 * bPlan.RandomTotalCount},
+			ChangePattern:  []int64{-1 * bPlan.RandomQuantityLimit},
 			ExecutionCycle: 1,
 			UseFixedData:   false,
 		},
@@ -99,7 +99,7 @@ func (bPlan BpTreeProcess) RandomizedBoundary(minRemovals, maxRemovals, minDiffe
 	var currentIncrement int64 = 0
 
 	// Continue adding insertion and deletion patterns until reaching the target operation count.
-	for currentIncrement < bPlan.RandomTotalCount {
+	for currentIncrement < bPlan.RandomQuantityLimit {
 		// Generate random values within the specified ranges for removals and insertions.
 		removals := minRemovals + rand.Int63n(maxRemovals-minRemovals)
 		difference := minDifference + rand.Int63n(maxDifference-minDifference)
@@ -138,7 +138,7 @@ func (bPlan BpTreeProcess) GradualBoundary(minRemovals, maxRemovals, minDifferen
 	difference := minDifference + rand.Int63n(maxDifference-minDifference)
 
 	// Continue adding insertion and deletion patterns until reaching the target operation count.
-	for currentIncrement < bPlan.RandomTotalCount {
+	for currentIncrement < bPlan.RandomQuantityLimit {
 
 		// Add a test stage with the generated insertion and deletion counts.
 		testStages = append(testStages, EachBpTestStage{
@@ -174,7 +174,7 @@ func (bPlan BpTreeProcess) RedundantOperation(minRemovals, maxRemovals, minDiffe
 	difference := minDifference + rand.Int63n(maxDifference-minDifference)
 
 	// Continue adding insertion and deletion patterns until reaching the target operation count.
-	for currentIncrement < bPlan.RandomTotalCount {
+	for currentIncrement < bPlan.RandomQuantityLimit {
 
 		// Add a test stage with the generated insertion and deletion counts.
 		testStages = append(testStages, EachBpTestStage{

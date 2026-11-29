@@ -1,11 +1,11 @@
 package utilhub
 
 // =====================================================================================================================
-//                  🛠️ Calculate (Tool)
+//                     Calculate (Tool)
 // Calculate is a collection of functions for calculating various values.
 // =====================================================================================================================
 
-// Adjust2Even ⛏️ returns the specified length if it is even, or a slice of length+1 if it is odd.
+// Adjust2Even returns the specified length if it is even, or a slice of length+1 if it is odd.
 // If the input length is negative, the function recursively calls itself with the absolute value of the length.
 /*
 	When the test scenario requires data to be paired, grouped in twos, or evenly distributed,

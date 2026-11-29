@@ -16,9 +16,9 @@ type BpTestRandomizedBoundary struct{}
 
 // GenerateRandomSet 🧮 generates a slice of random data set for test model 2.
 func (model *BpTestRandomizedBoundary) GenerateRandomSet() ([]int64, error) {
-	// Use RandomTotalCount to limit the test scope.
+	// Use RandomQuantityLimit to limit the test scope.
 	unitTestConfig := utilhub.GetAutoConfig()
-	limitTestScope := unitTestConfig.Parameters.RandomTotalCount
+	limitTestScope := unitTestConfig.Parameters.RandomQuantityLimit
 	stageParams := unitTestConfig.PoolStage
 
 	testPlan := model.StageParameters(limitTestScope, stageParams.MinRemovals, stageParams.MaxRemovals, stageParams.MinPreserveInPool, stageParams.MaxPreserveInPool)

@@ -66,7 +66,7 @@ func prepareRandomizedBoundary(t *testing.T, recordDir utilhub.FileNode) {
 func verifyRandomizedBoundary(t *testing.T, recordDir utilhub.FileNode, autoTestConfig utilhub.TestProcessConfigType) {
 	// Read test data with progress bar.
 	testDataSet, err := recordDir.ReadAllBytesWithProgress(
-		uint32(autoTestConfig.Parameters.RandomTotalCount),
+		uint32(autoTestConfig.Parameters.RandomQuantityLimit),
 		"RandomizedBoundary.do_not_open", 800,
 		binary.LittleEndian,
 		"RandomizedBoundary - read test data",
@@ -101,7 +101,7 @@ func _runRandomizedBoundary(t *testing.T, bpWidth int, recordDir utilhub.FileNod
 	progressBar, _ := utilhub.NewProgressBar(
 		testRandomizedBoundaryName,
 		// "RandomizedBoundary: Execution   ",                             // Progress bar title.
-		uint32(autoTestConfig.Parameters.RandomTotalCount), // Total number of operations.
+		uint32(autoTestConfig.Parameters.RandomQuantityLimit), // Total number of operations.
 		70,                                       // Progress bar width.
 		utilhub.WithTracking(5),                  // Update interval.
 		utilhub.WithTimeZone("Asia/Taipei"),      // Time zone.

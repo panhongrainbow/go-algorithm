@@ -54,9 +54,9 @@ func (model *BpTestShare) TotalOps(stages []stage) int64 {
 // (这里会决定每个阶段的设定细节)
 
 func (model *BpTestShare) StageParameters(
-	randomTotalCount, minRemovals, maxRemovals, minPreserveInPool, maxPreserveInPool int64) (testStages []stage) {
-	// Use RandomTotalCount to limit the test scope.
-	limitTestScope := uint64(randomTotalCount)
+	randomQuantityLimit, minRemovals, maxRemovals, minPreserveInPool, maxPreserveInPool int64) (testStages []stage) {
+	// Use RandomQuantityLimit to limit the test scope.
+	limitTestScope := uint64(randomQuantityLimit)
 
 	// It ensures that the maximum values are strictly greater than the minimum value.
 	if minRemovals >= maxRemovals || minPreserveInPool >= maxPreserveInPool {
