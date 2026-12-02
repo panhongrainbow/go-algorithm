@@ -13,8 +13,6 @@ type AutoConfig any
 type AutoConfigType struct {
 	Record struct { // Record contains configurations related to test record storage.
 		RecordPath      string `json:"recordPath" default:"/temp/test_record"` // TestRecordPath specifies the directory path where test records will be saved.
-		RecordDate      string `json:"recordDate" default:"0000-00-00"`        // Manual testing requires specifying the previous test date.
-		RecordFile      string `json:"recordFile" default:"empty"`             // testing requires specifying the previous test record file.
 		IsInsideProject bool   `json:"isInsideProject" default:"true"`         // IsInsideProject indicates whether the test records are stored inside the project directory.
 	} `json:"record"`
 	Parameters struct { // Parameters contains configurations for test execution parameters.
@@ -76,14 +74,15 @@ func ParseAuto(autoConfig *TestProcessConfigType) (err error) {
 			cfgFile.(*AutoConfigType).Record.RecordPath = filepath.Join(projectPath, cfgFile.(*AutoConfigType).Record.RecordPath)
 		}
 
+		autoConfig.Record.RecordPath = cfgFile.(*AutoConfigType).Record.RecordPath
+
 		// When the mechanism is set to automatic, the test subdirectory will automatically be set to the current date.
-		cfgFile.(*AutoConfigType).Record.RecordDate = TestTimeString("2006-01-02", "Asia/Shanghai")
+		autoConfig.Record.RecordDate = TestTimeString("2006-01-02", "Asia/Shanghai")
 
 		// HACK => For a B Plus Tree, you can specify the branching factor here and test each case one by one.
 		cfgFile.(*AutoConfigType).Parameters.BpWidth = []int{3, 10, 13, 18, 19} // 指定分叉因子
 
-		// Copy all Parameters from cfgFile to autoConfig.
-		autoConfig.Record = cfgFile.(*AutoConfigType).Record
+		// Copy the remaining parameters from cfgFile to autoConfig.
 		autoConfig.Parameters = cfgFile.(*AutoConfigType).Parameters
 		autoConfig.PoolStage = cfgFile.(*AutoConfigType).PoolStage
 		autoConfig.CyclicStress = cfgFile.(*AutoConfigType).CyclicStress
